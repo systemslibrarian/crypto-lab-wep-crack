@@ -271,7 +271,7 @@ export async function boot(page: Page, theme: 'dark'): Promise<void> {
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
   // best-practice, not WCAG-tagged, so `withTags` never runs it — a skip link
@@ -295,7 +295,7 @@ export async function boot(page: Page, theme: 'dark'): Promise<void> {
   // is exactly what a scan reports as perfectly accessible.
   await expect(page.locator('#panel-rc4')).toBeVisible();
   await expect(page.locator('#panel-rc4')).not.toBeEmpty();
-  for (const id of ['wep', 'collision', 'forge', 'ptw', 'broadcast']) {
+  for (const id of ['wep', 'collision', 'forge', 'ptw', 'broadcast', 'challenge']) {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
@@ -937,4 +937,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // ── Back to panel 1 with every panel now rendered ─────────────────────
   await openTab(page, /RC4 itself/, '#panel-rc4');
   await scanAt('panel 1 again, with all six panels rendered and five hidden');
+
+  // ── The Challenge, the last tab: every folded part open, once with a finished
+  //    batch and once with a run that stopped on an error ──────────────────
+  await openTab(page, /^Challenge$/, '#panel-challenge');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: a finished batch, every fold open');
+  await page.locator('#student-code').fill('def forge(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run stopped by an error');
 }

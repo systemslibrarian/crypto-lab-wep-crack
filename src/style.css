@@ -89,13 +89,15 @@ body {
   padding-block: 0 3rem;
 }
 
-#app p { margin: 0 0 0.8rem; }
-#app h2 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); margin: 0 0 0.5rem; line-height: 1.25; }
-#app h3 { font-size: 1.02rem; margin: 1.2rem 0 0.4rem; }
-#app h4 { font-size: 0.92rem; margin: 1rem 0 0.35rem; letter-spacing: 0.02em; }
+/* The Challenge panel brings its own text sizes, so these rules leave it alone.
+   `:where` adds nothing to their specificity: the exhibits look as before. */
+#app p:where(:not(#challenge *)) { margin: 0 0 0.8rem; }
+#app h2:where(:not(#challenge *)) { font-size: clamp(1.15rem, 2.2vw, 1.45rem); margin: 0 0 0.5rem; line-height: 1.25; }
+#app h3:where(:not(#challenge *)) { font-size: 1.02rem; margin: 1.2rem 0 0.4rem; }
+#app h4:where(:not(#challenge *)) { font-size: 0.92rem; margin: 1rem 0 0.35rem; letter-spacing: 0.02em; }
 
 /* Inline links carry a persistent underline, not colour alone (WCAG 1.4.1). */
-#app a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+#app a:where(:not(#challenge *)) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
 #app a:hover { text-decoration-thickness: 2px; }
 
 #app :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 4px; }
@@ -169,7 +171,7 @@ body {
 #app .experiment-heading h2 { font-size: 1.8rem; letter-spacing: -0.035em; margin: 0; }
 .exhibit-position { font: 0.75rem var(--mono); color: var(--text-dim); white-space: nowrap; }
 .tabs { margin-bottom: 1.75rem; }
-.tablist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.tablist { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; }
 .tab-btn {
   display: flex; align-items: flex-start; gap: 0.65rem; text-align: left;
   font: inherit; font-size: 0.8rem; font-weight: 600;
@@ -189,6 +191,9 @@ body {
 .tab-btn[aria-selected="true"] .tab-num { color: var(--accent-text); }
 .exhibit-navigation { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 
+@media (max-width: 1040px) and (min-width: 641px) {
+  .tablist { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) and (min-width: 641px) {
   .tab-btn { flex-direction: column; gap: 0.25rem; }
 }
@@ -370,6 +375,46 @@ progress { width: 100%; height: 0.7rem; accent-color: var(--accent); }
 #rc4-bias .count-row { display: block; }
 #rc4-bias .count-row dt { font-weight: 700; }
 #rc4-bias .count-row dd { margin: 0; }
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ───── */
+#app .challenge-callout { margin: 0 0 1.75rem; border-radius: var(--radius); background-color: var(--accent-tint); }
+#app .challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours,
+     in the pairs whose contrast is measured at the top of this file. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--neutral-tint);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--neutral);
+  --student-neutral-bg: var(--neutral-tint);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--ok-tint);
+  --student-ok-ink: var(--ok-text);
+  --student-warning: var(--alarm);
+  --student-warning-bg: var(--alarm-tint);
+  --student-alarm: var(--bad);
+  --student-alarm-bg: var(--bad-tint);
+  --student-alarm-ink: var(--bad-text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scroll-margin-top: 5rem;
+}
+/* The exhibits' verdict chips are bold and spaced out. The panel's results are sentences. */
+#challenge .verdict { font-weight: 400; letter-spacing: normal; }
+#challenge details { border-color: var(--control-border); }
 
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {

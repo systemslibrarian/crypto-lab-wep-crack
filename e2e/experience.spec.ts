@@ -32,6 +32,9 @@ test('keyboard tabs and the walkthrough controls agree on the active exhibit', a
   await boot(page, 'dark');
   await page.getByRole('tab', { selected: true }).focus();
   await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('tab', { selected: true })).toHaveText('Challenge');
+  await expect(page.getByRole('tab', { selected: true })).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('tab', { selected: true })).toContainText('Broadcast bias');
   await expect(page.getByRole('tab', { selected: true })).toBeFocused();
   await page.keyboard.press('Home');
@@ -42,6 +45,31 @@ test('keyboard tabs and the walkthrough controls agree on the active exhibit', a
   await page.getByRole('button', { name: /Previous exhibit/ }).click();
   await expect(page.getByRole('tab', { selected: true })).toContainText('RC4 itself');
   await expect(page.getByRole('button', { name: /Previous exhibit/ })).toBeDisabled();
+});
+
+test('the Challenge is the last tab, and a program in it survives a change of tab', async ({ page }) => {
+  await boot(page, 'dark');
+  await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+  await page.getByRole('tab').last().click();
+  await expect(page).toHaveURL(/#challenge$/);
+  await expect(page.locator('#panel-challenge #challenge')).toBeVisible();
+  await expect(page.locator('#exhibit-position')).toHaveText('Challenge');
+  await page.locator('#student-code').fill('# my own program');
+
+  await page.getByRole('button', { name: /Previous exhibit/ }).click();
+  await expect(page).toHaveURL(/#broadcast$/);
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#exhibit-position')).toHaveText('Exhibit 6 of 6');
+  await page.getByRole('button', { name: /Next: Challenge/ }).click();
+  await expect(page.locator('#student-code')).toHaveValue('# my own program');
+  await expect(page.locator('#challenge h2')).toHaveCount(1);
+
+  await page.getByRole('button', { name: /Back to the beginning/ }).click();
+  await expect(page).toHaveURL(/#rc4$/);
+  await page.locator('.challenge-callout a').click();
+  await expect(page.getByRole('tab', { selected: true })).toHaveText('Challenge');
+  await expect(page.locator('#challenge h2')).toBeInViewport();
+  await expect(page.locator('#student-code')).toHaveValue('# my own program');
 });
 
 test('RC4 accepts its full key contract and retires state when the key becomes invalid', async ({ page }) => {

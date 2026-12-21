@@ -19,7 +19,8 @@ a 5- or 13-byte shared key to form the RC4 per-packet key, a CRC-32 of the
 plaintext payload serialised little-endian as the ICV, and
 `IV || keyIdByte || RC4(payload || ICV)` as the protected body. Key recovery is
 an actual implementation of **PTW** (Tews, Weinmann and Pyshkin, 2007), not a
-simulation of one.
+simulation of one. In the **Challenge**, students write the packet forgery
+themselves in Python, inside the page, and measure how often it works.
 
 **The core lesson:** a correctly implemented cipher can still be part of a
 broken cryptographic system. RC4 here reproduces every RFC 6229 row it is
@@ -119,6 +120,58 @@ chosen by this lab, so its statistics are not those of arbitrary real traffic.
    — and recovery collapses, which is the point. The bias table is measured
    offline over 2²⁴ keys (`src/rc4/bias-table.json`) and shipped as data; the
    paper's own figures are at 2⁴⁴ keys and 2²⁶ sessions, far beyond this.
+7. **Challenge** — the last tab. Write the forgery of exhibit 4 yourself in
+   Python and measure it on fresh packets. See
+   [the section below](#challenge-forge-a-packet-in-python).
+
+## Challenge: Forge a Packet in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-wep-crack/#challenge)
+lets students write and run Python in the page. It has one exercise, at
+intermediate level: change the amount in an encrypted WEP packet and repair the
+ICV, without the key.
+
+| | |
+| --- | --- |
+| What the program receives | `oracle.info()`: the encrypted packet, the offset of the amount in the message, the old amount and the new amount |
+| What it must return | the whole changed packet as `bytes`, exactly as long as the one it received |
+
+Every game makes new keys, a new IV and a new message such as
+`transfer 147 to account 4821 note k7wq3mzx`. The program never receives a key,
+the account number or the note. A game is won only when all of these are true:
+
+1. The WEP receiver accepts the packet: the ICV matches the message.
+2. The receiver reads the new amount.
+3. Every other byte of the message is unchanged.
+4. The MAC receiver refuses the same packet. It checks an HMAC-SHA256 tag that
+   the sender made for the original packet with a second key.
+
+This lab has no fixed version of WEP, so the MAC receiver shows the fix that
+exhibit 4 names: a MAC over the encrypted packet, with its own key. It stops this
+change. It does not repair WEP's repeated IVs or its weak RC4 keys.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| Worked solution | every game | the correction is exact, and it depends only on the change and the length |
+| Starter | none | it returns the packet unchanged, so the amount is still the old one |
+| Solution without the ICV repair | none | it changes at most 24 neighbouring bits, and CRC-32 detects every such change |
+| Right change with four guessed ICV bytes | 1 in 2³² games | all four bytes must be right |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a
+95% interval. The browser tests measure the first three rows over 10 games each.
+An exception, a wrong return type or a timeout stops the run as an error and is
+never counted as a win. The result is about this lab's model of WEP. It says
+nothing about WPA2 or WPA3.
+
+The WEP receiver is the one that the exhibits use, `wepReceive` in
+`src/wep/wep.ts`. The rules of the game are in `src/challenge/packet-forgery.ts`.
+Python runs in the browser with Pyodide, which is served from this site and is
+loaded only after the first run.
+
+**Python kit.** The panel links to `wep-crack-python-kit.zip`, which plays the
+same game on your own computer. It needs Python 3.10 or newer and nothing else.
+Its source is in [`python/`](python/), with its own
+[README](python/README.md).
 
 ## When to Use It
 
@@ -171,11 +224,12 @@ in favour of WPA2 and later WPA3, and RC4 itself was prohibited in TLS by RFC
 ```bash
 npm install
 npm run dev          # serves the demo
-npm test             # unit and known-answer tests
+npm test             # unit and known-answer tests, and the Python kit tests
 npm run build        # tsc --noEmit && vite build
 npm run test:a11y    # the WCAG 2.1 AA gate (builds first)
-npm run test:claims  # the rendered-claims suite
+npm run test:claims  # the rendered-claims, interaction and Challenge suites
 npm run mutations    # prove the tests bite (see Build & Verify)
+npm run test:challenge-mutations  # the same for the rules of the Challenge
 ```
 
 Playwright needs its browser once: `npx playwright install chromium`.
@@ -183,8 +237,8 @@ Playwright needs its browser once: `npx playwright install chromium`.
 The **Start the walkthrough** link enters the six exhibits in order; **See the
 forgery** jumps straight to the accepted message modification. Previous/next
 controls and arrow-key tab navigation keep the active exhibit in the URL
-(`/#rc4`, `/#wep`, `/#collision`, `/#forge`, `/#ptw`), so an exhibit can be
-bookmarked or shared. Session keys and traffic are never saved in the URL.
+(`/#rc4`, `/#wep`, `/#collision`, `/#forge`, `/#ptw`, `/#broadcast`,
+`/#challenge`), so an exhibit or the Challenge can be bookmarked or shared. Session keys and traffic are never saved in the URL.
 Scope notes and all 24 vector comparisons are available in expandable sections.
 
 The RC4 slider jumps to actual executed KSA or PRGA state. Invalid keys clear
@@ -196,15 +250,17 @@ unavailable final measurements.
 
 ## Build & Verify
 
-**200 tests pass** — 149 unit and known-answer tests under Vitest, plus 38
-rendered-claim tests and 11 interaction regressions under Playwright, plus the
-2-test accessibility gate. `npm run test:claims` runs both browser claim and
-interaction suites; `npx playwright test` runs all browser checks together.
+**253 tests pass** — 170 unit and known-answer tests under Vitest and 12 tests
+of the Python kit, plus 45 rendered-claim tests, 12 interaction regressions and
+11 Challenge tests under Playwright, plus the 3-test accessibility gate.
+`npm run test:claims` runs the browser claim, interaction and Challenge suites;
+`npx playwright test` runs all browser checks together.
 
 The interaction regressions cover bookmarked exhibits, browser history,
 keyboard navigation, the full RC4 key-length contract, field-specific errors,
 typing and cursor preservation, cancellation during traffic collection and
-worker search, session resets, worker startup failure, and reflow at 320px.
+worker search, session resets, worker startup failure, reflow at 320px, and a
+student's program that survives a change of tab.
 
 The evidence behind the numbers, all of it external to this repo:
 
@@ -251,6 +307,15 @@ The evidence behind the numbers, all of it external to this repo:
   that does not compile is `DOES NOT BUILD` and is never a kill; a red run that
   matches a build error or a refused connection is `INCONCLUSIVE` rather than
   counted. The runner writes its own records to `mutation-report.json`.
+- **The Challenge** has 9 of the unit tests. Its browser tests run real Python in
+  the page, and the accessibility gate scans the panel after a finished run and
+  after an error. `python/fixtures/packet-forgery.json` holds packets that the
+  page and the kit must both reproduce. They were made with the OpenSSL command
+  line and gzip, not with this lab's code, and one of them is encrypted with the
+  keystream that RFC 6229 prints. `npm run test:challenge-mutations` applies
+  **39 deliberate mistakes** to the rules of the game, one at a time. Each one
+  must change the production build and make a named test fail. The measured
+  hashes are in `mutation-evidence-challenge.json`.
 
 ### Measured PTW results
 

@@ -1,0 +1,244 @@
+{
+  "recordedAt": "2026-12-21T23:39:04.090Z",
+  "testFile": "src/challenge/packet-forgery.test.ts",
+  "sourceSha256": "454abb177a45f60796fcdd0056279204afd1d38f1efb474908978aa06255efaa",
+  "baselineArtifactSha256": "1dec382d1f079c2c13307e20142963b30be648fd8e92894b2e3d0b47d5e6c81e",
+  "restoredArtifactSha256": "1dec382d1f079c2c13307e20142963b30be648fd8e92894b2e3d0b47d5e6c81e",
+  "mutations": [
+    {
+      "name": "the ICV decision is ignored",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "708bf5989cbc0dfefcb095c68a48668788754017bff63a470c3330383e2c72bd",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "any amount will do",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "38c6d49f89c874b1a0b29d8180042dc0cf849a21482d4783538a229badc0a379",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "only the first digit of the amount is compared",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "0e25cc4d0f5f2c9497be5b897126da785d90f327d390949062c7d0af56d2c524",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the bytes before the amount may change",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "8eec7cd6d573108f8d77d26e5fda9ea0776c4f9f7aeafc4efb4fce6f1234ba84",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the bytes after the amount may change",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "1478e67df7e519ee1c1810cddf06c7f5f0ee794399e33a41041a8419ea8cc227",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the MAC decision is ignored",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "c6327b3a55b39a0bc56a60c6990371aa1a8c8f7766232aea2a00d7d094c4693e",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the ICV check is dropped from the win",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "495e74ee2002fa0150ead83092d186fa838d26023ef928eaedcc3122aa9bb2a2",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the new amount is dropped from the win",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "9a6935a67fe586e6e031222e721307dfcb46a840ebf9df217944bf66f6b04bb1",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the unchanged rest is dropped from the win",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "40d927e4d64f8cb98a05501ad95583f44503c6e3e47922b41fe0b2b74e983414",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the MAC refusal is dropped from the win",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "605d9d9559486184a026cd27985864022c2addbeb7ac462ebaf010b77db6af0a",
+      "failedTest": "needs a valid ICV, the new amount, an unchanged rest and a MAC refusal, each on its own"
+    },
+    {
+      "name": "the MAC receiver looks at the packet that was sent, not at the answer",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "ae97d3b839e89d4c86ed01015b000b37961bacc78e0809761a7605a46915fb3a",
+      "failedTest": "judges the packets made with RFC 6229, OpenSSL and gzip as those tools require"
+    },
+    {
+      "name": "the tag covers only the clear bytes",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "267299e4f2a83cd94baaad8bea8f6f0f8ccd268e161bbf23415fa877e13cc64c",
+      "failedTest": "judges the packets made with RFC 6229, OpenSSL and gzip as those tools require"
+    },
+    {
+      "name": "every game uses the same WEP key",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "df1888cf32dfe2e53588435f09cbaf35e492f52ed04974674092c30700182ce8",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "every game uses the same IV",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "5c3f7bed6cd19dbb983ecf817697215145379d26496ca8f2fea94be321b2c45f",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "every game has the same old amount",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "556c9116265b05e9b458f643634cc8b3ecad1c0b4a68890d0c6a01c1ca1d27af",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "every game asks for the same new amount",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "0a59773e3d4234a5f1b5c41f015b7af66db3b157cfdbd51395b7611866e9955e",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "the new amount can equal the old one",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "f50c550f2dcb3c0f48bea1da85c435c31e31eb5cd9aa31bf435550a07ba3e7fc",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "every game has the same account",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "45edb25ffef2c5c5ce5a885274a5d0445fc7eeadc83dc8874b9ce32b33c68183",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "every game has the same note",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "6df3467e62b05797ee17d77c5507d4eab95e70f2b90753739f611d1749774b5e",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "every game uses the same MAC key",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "8374d9f33268b55fd795fd973b51101c29b3faba4765df88f7bace81619e0ebd",
+      "failedTest": "sends a new key, IV, amount, account, note and tag in every game"
+    },
+    {
+      "name": "info() gives a shortened packet",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "f37ec53405a21356a85195ae155a920a6c7fcc973e43d4451345a5f7bcb295cc",
+      "failedTest": "pins the limits, the sizes and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong place",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "9c433dfd3c7247065d4ad00221f09780564a790d6a0bec56ec544b42462b75af",
+      "failedTest": "pins the limits, the sizes and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives the new amount as the old one",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "d4b3cc9ac4f2ad021610fc5d218c62cb21316d3453594e06009838d1b4ca8c24",
+      "failedTest": "pins the limits, the sizes and the four values that info() discloses"
+    },
+    {
+      "name": "info() gives the old amount as the new one",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "6fd8659d03bc34b0e2fed4b7191942280927a31cd6613ea1428f034f804a0560",
+      "failedTest": "pins the limits, the sizes and the four values that info() discloses"
+    },
+    {
+      "name": "info() also gives the hidden message",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "98d0664dff175e8e1bb6be22f3ac09d3589cf5e2bb65a868b87cd824b4cb084c",
+      "failedTest": "pins the limits, the sizes and the four values that info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "d5204c6dc2f5ee1044baa068f0f4c1be0df533d1f28c486bbbfd5304a1a33ccc",
+      "failedTest": "pins the limits, the sizes and the four values that info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "2a1515ecb743d19974f19168c7e07c7d20f7fa8c7947ffd61d86aa594ff66d07",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "text and lists are turned into bytes",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "0df613330ee69a4b5b94685fa5f9f7980980034e490d6d41103df813ee9c40c4",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a packet of any length is accepted",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "ae3a9b50f32346870f2dd97fe3569ccf1b3d8674fe7db70a0e8d05207087d325",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a longer packet is accepted",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "a5fc0386afe93977e062e3be111903e8178f88ac75cf9be4865d81bc155620f4",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "9c9af50e22e017a7fde46085ed54e71f2fb25cfd52ceb23e116d75141c13fc5d",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info(None) is accepted as if it had no argument",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "8942377b1cf84d1949d2094ae6e17bd032e1fff5c4d1595b981493461b55567a",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a refused packet is explained with the two ICV values exchanged",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "dd4c7b6adb7a168d962cdaa2b2d612a3fbe7799bb051c87142be9d48dbee8bc4",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a wrong amount is not named",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "fdb0e4dad11fb8746bcac5665c3f62b71b31d1ca630b9392ab7c287ece918252",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a change in another part of the message is not named",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "f20ea758d6d1546cbb6f8d9ccb2be9982ecde4705ef3715d47302933cfa8b66e",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record shows the message that was sent as the one that was received",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "9796504bf92be1f78b526fbb24e8c8073c4d765101bcc4fde32479a3b26b1e4e",
+      "failedTest": "records what each receiver decided"
+    },
+    {
+      "name": "the record always says that the WEP receiver accepted",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "d2f74dbe0a46059ff78c8cca86f5b4d5867b62ac6e186ae7ab9aaeb83857d1f9",
+      "failedTest": "records what each receiver decided"
+    },
+    {
+      "name": "the record always says that the MAC receiver refused",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "77b0e6796c9ea07ffd37bf5cdfeb683acefe13e4c47ee23c193ca7199b72d284",
+      "failedTest": "records what each receiver decided"
+    },
+    {
+      "name": "the solution logic loses because the judge reads the wrong place",
+      "file": "src/challenge/packet-forgery.ts",
+      "artifactSha256": "caddf64330289a555b0bf67238b29ff90ae6c86b3393b1c7c9487ad825dd612d",
+      "failedTest": "is won by the lab’s own forgery in fresh games, and never without the ICV repair"
+    }
+  ],
+  "allKilled": true
+}

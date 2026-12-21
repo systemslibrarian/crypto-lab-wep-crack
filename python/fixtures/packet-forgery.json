@@ -1,0 +1,53 @@
+{
+  "source": "RC4 rows: RFC 6229, section 2, 128-bit key 0x0102030405060708090a0b0c0d0e0f10. The first case reads that key as the IV 010203 followed by a 13-byte WEP key, so its whole packet is encrypted with the 32 keystream bytes printed in the RFC. The second case has the shape of a real game, with fixed example values. Each forged packet is what a sender who has the key would transmit for the changed message.",
+  "computed_with": "OpenSSL 3.0.13 (enc -rc4 with the legacy provider, dgst -sha256 -mac HMAC) and gzip 1.12 (the CRC-32 in the gzip trailer, RFC 1952). No code from this lab or this kit.",
+  "rfc6229_key": "0102030405060708090a0b0c0d0e0f10",
+  "rfc6229_rows": {
+    "0": "9ac7cc9a609d1ef7b2932899cde41b97",
+    "16": "5248c4959014126a6e8a84f11d1a9e1c",
+    "240": "065902e4b620f6cc36c8589f66432f2b",
+    "256": "d39d566bc6bce3010768151549f3873f",
+    "1024": "bdf0324e6083dcc6d3cedd3ca8c53c16",
+    "4096": "a36a4c301ae8ac13610ccbc12256cacc"
+  },
+  "cases": [
+    {
+      "name": "the keystream printed in RFC 6229",
+      "wep_key": "0405060708090a0b0c0d0e0f10",
+      "iv": "010203",
+      "mac_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "message": "transfer 100 to account 0001",
+      "offset": 9,
+      "old": "100",
+      "new": "999",
+      "packet": "01020300eeb5adf413fb7b8592a218a9ed9074b7332ba7fae57a664a5ebab4c0d8bb35c0",
+      "tag": "9cbc8a77cac40d3a0e4addf03e326f8ed3ea083927b5284c753d1c38014a43eb",
+      "crc32_of_message": "0xdcaba1c5",
+      "changed_message": "transfer 999 to account 0001",
+      "crc32_of_changed_message": "0x4cbf2070",
+      "forged_packet": "01020300eeb5adf413fb7b8592aa11a0ed9074b7332ba7fae57a664a5ebab4c06d3a2150",
+      "tag_of_forged_packet": "546cff76d46f3f3298bf13b31d31b37c0222931f9f398eca101a5ad4c64023df",
+      "changed_but_not_repaired": "01020300eeb5adf413fb7b8592aa11a0ed9074b7332ba7fae57a664a5ebab4c0d8bb35c0",
+      "repaired_with_crc_of_change_only": "01020300eeb5adf413fb7b8592aa11a0ed9074b7332ba7fae57a664a5ebab4c0844d51d0"
+    },
+    {
+      "name": "the shape of a real game",
+      "wep_key": "7e1fa3c95b0d62e8944c37d1b6",
+      "iv": "a4193c",
+      "mac_key": "5d8e02b7f1c46a39e0752bd8963cfa14870de16f42b95c38ad01e76b90f3245c",
+      "message": "transfer 147 to account 4821 note k7wq3mzx",
+      "offset": 9,
+      "old": "147",
+      "new": "815",
+      "packet": "a4193c00ae1c8024b5b1c822e946c7496fb88cd25093c6001f21317cc029376b7c56b8f1696ffedc042f32c9dd7aaa1ef918",
+      "tag": "7d09de7f01899fc5f870bb4fb0b204fe8a81688ebeb67628c37c8533a3334de4",
+      "crc32_of_message": "0xe5686a82",
+      "changed_message": "transfer 815 to account 4821 note k7wq3mzx",
+      "crc32_of_changed_message": "0x22e0b58a",
+      "forged_packet": "a4193c00ae1c8024b5b1c822e94fc24b6fb88cd25093c6001f21317cc029376b7c56b8f1696ffedc042f32c9dd7aa2c171df",
+      "tag_of_forged_packet": "092271ae69e8baeaed55cc54ce802a0d60074130c43835c892fcd0d0401b8b51",
+      "changed_but_not_repaired": "a4193c00ae1c8024b5b1c822e94fc24b6fb88cd25093c6001f21317cc029376b7c56b8f1696ffedc042f32c9dd7aaa1ef918",
+      "repaired_with_crc_of_change_only": "a4193c00ae1c8024b5b1c822e94fc24b6fb88cd25093c6001f21317cc029376b7c56b8f1696ffedc042f32c9dd7a59e91e3b"
+    }
+  ]
+}

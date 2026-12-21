@@ -19,6 +19,7 @@ import { renderPanel3 } from './ui/panel3Collision';
 import { renderPanel5 } from './ui/panel5Ptw';
 import { renderPanel6 } from './ui/panel6Broadcast';
 import { el } from './ui/dom';
+import { mountWepCrackChallenge } from './student-challenge';
 
 interface PanelSpec {
   readonly id: string;
@@ -36,6 +37,23 @@ const PANELS: readonly PanelSpec[] = [
   { id: 'ptw', num: '5', tab: 'Recover the key', lesson: 'Run a real PTW attack', render: renderPanel5 },
   { id: 'broadcast', num: '6', tab: 'Broadcast bias', lesson: 'Recover repeated plaintext', render: renderPanel6 },
 ];
+
+/** The last tab. It is not an exhibit, so it has no number and is not counted as one. */
+const CHALLENGE = 'challenge';
+/** Every tab, in order, with the name that is written on it. */
+const TABS: readonly { readonly id: string; readonly tab: string }[] = [...PANELS, { id: CHALLENGE, tab: 'Challenge' }];
+
+/**
+ * The tab that the address asks for, if any. Earlier Challenge links in the Crypto Lab catalog used
+ * two other names, which are rewritten here. A shared program (`#share=`) opens the Challenge too.
+ */
+function tabFromAddress(): string | undefined {
+  if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#${CHALLENGE}`);
+  }
+  if (location.hash.startsWith('#share=')) return CHALLENGE;
+  return TABS.find((tab) => `#${tab.id}` === location.hash)?.id;
+}
 
 function hero(): HTMLElement {
   return el('header', { class: 'cl-hero' }, [
@@ -175,9 +193,11 @@ function mount(): void {
   let activeId = PANELS[0].id;
 
   const experiment = el('section', { class: 'experiment', id: 'experiment', 'aria-labelledby': 'experiment-heading' });
+  // Filled once, when its tab first opens, and never drawn again: a student's program stays in it.
+  const challenge = el('div', { id: CHALLENGE });
 
   function navigate(id: string, scroll = false, focus = false): void {
-    if (!PANELS.some((spec) => spec.id === id)) return;
+    if (!TABS.some((tab) => tab.id === id)) return;
     if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
     activate(id);
     if (scroll) experiment.scrollIntoView({ block: 'start' });
@@ -186,25 +206,32 @@ function mount(): void {
 
   function activate(id: string): void {
     activeId = id;
-    for (const spec of PANELS) {
-      const isActive = spec.id === id;
-      const tab = tabNodes.get(spec.id)!;
-      const panel = panelNodes.get(spec.id)!;
+    for (const { id: tabId } of TABS) {
+      const isActive = tabId === id;
+      const tab = tabNodes.get(tabId)!;
+      const panel = panelNodes.get(tabId)!;
       tab.setAttribute('aria-selected', String(isActive));
       tab.tabIndex = isActive ? 0 : -1;
       panel.hidden = !isActive;
-      if (isActive && !rendered.has(spec.id)) {
-        spec.render(panel);
-        rendered.add(spec.id);
+      if (isActive && !rendered.has(tabId)) {
+        if (tabId === CHALLENGE) mountWepCrackChallenge(challenge);
+        else PANELS.find((spec) => spec.id === tabId)!.render(panel);
+        rendered.add(tabId);
       }
     }
-    const index = PANELS.findIndex((spec) => spec.id === id);
-    position.textContent = `Exhibit ${index + 1} of ${PANELS.length}`;
+    const index = TABS.findIndex((tab) => tab.id === id);
+    position.textContent = id === CHALLENGE ? 'Challenge' : `Exhibit ${index + 1} of ${PANELS.length}`;
     previous.disabled = index === 0;
-    next.textContent = index === PANELS.length - 1 ? 'Back to the beginning ↺' : `Next: ${PANELS[index + 1].tab} →`;
+    next.textContent = index === TABS.length - 1 ? 'Back to the beginning ↺' : `Next: ${TABS[index + 1].tab} →`;
   }
 
-  for (const spec of PANELS) {
+  /** Bring an open tab into view. A link to the Challenge lands on its heading. */
+  function scrollToTab(id: string): void {
+    (id === CHALLENGE ? challenge : experiment).scrollIntoView({ block: 'start' });
+  }
+
+  for (const spec of TABS) {
+    const exhibit = PANELS.find((panel) => panel.id === spec.id);
     const tab = el('button', {
       class: 'tab-btn',
       type: 'button',
@@ -213,23 +240,23 @@ function mount(): void {
       'aria-controls': `panel-${spec.id}`,
       'aria-selected': 'false',
       tabindex: '-1',
-    }, [
-      el('span', { class: 'tab-num', 'aria-hidden': 'true', text: spec.num.padStart(2, '0') }),
-      el('span', { class: 'tab-copy' }, [el('span', { text: spec.tab }), el('small', { 'aria-hidden': 'true', text: spec.lesson })]),
-    ]) as HTMLButtonElement;
+    }, exhibit ? [
+      el('span', { class: 'tab-num', 'aria-hidden': 'true', text: exhibit.num.padStart(2, '0') }),
+      el('span', { class: 'tab-copy' }, [el('span', { text: exhibit.tab }), el('small', { 'aria-hidden': 'true', text: exhibit.lesson })]),
+    ] : [spec.tab]) as HTMLButtonElement;
     tab.addEventListener('click', () => navigate(spec.id));
     // Arrow-key navigation between tabs, which a tablist is expected to have.
     tab.addEventListener('keydown', (event) => {
       const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
       if (!keys.includes(event.key)) return;
       event.preventDefault();
-      const i = PANELS.findIndex((p) => p.id === spec.id);
+      const i = TABS.findIndex((p) => p.id === spec.id);
       const next =
-        event.key === 'ArrowRight' ? (i + 1) % PANELS.length
-        : event.key === 'ArrowLeft' ? (i - 1 + PANELS.length) % PANELS.length
+        event.key === 'ArrowRight' ? (i + 1) % TABS.length
+        : event.key === 'ArrowLeft' ? (i - 1 + TABS.length) % TABS.length
         : event.key === 'Home' ? 0
-        : PANELS.length - 1;
-      navigate(PANELS[next].id, false, true);
+        : TABS.length - 1;
+      navigate(TABS[next].id, false, true);
     });
     tabNodes.set(spec.id, tab);
     tablist.append(tab);
@@ -244,6 +271,7 @@ function mount(): void {
     });
     panelNodes.set(spec.id, panel);
   }
+  panelNodes.get(CHALLENGE)!.append(challenge);
 
   experiment.append(
     el('div', { class: 'experiment-heading' }, [
@@ -252,14 +280,17 @@ function mount(): void {
     ]),
     el('nav', { class: 'tabs', 'aria-label': 'Exhibits' }, [tablist]),
   );
-  for (const spec of PANELS) experiment.append(panelNodes.get(spec.id)!);
+  for (const { id } of TABS) experiment.append(panelNodes.get(id)!);
   experiment.append(el('nav', { class: 'exhibit-navigation', 'aria-label': 'Continue the walkthrough' }, [previous, next]));
 
-  previous.addEventListener('click', () => navigate(PANELS[Math.max(0, PANELS.findIndex((spec) => spec.id === activeId) - 1)].id, true, true));
-  next.addEventListener('click', () => navigate(PANELS[(PANELS.findIndex((spec) => spec.id === activeId) + 1) % PANELS.length].id, true, true));
+  previous.addEventListener('click', () => navigate(TABS[Math.max(0, TABS.findIndex((tab) => tab.id === activeId) - 1)].id, true, true));
+  next.addEventListener('click', () => navigate(TABS[(TABS.findIndex((tab) => tab.id === activeId) + 1) % TABS.length].id, true, true));
 
   const main = el('main', {}, [
     hero(),
+    el('aside', { class: 'challenge-callout', 'aria-label': 'Student challenge' }, [
+      el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' }),
+    ]),
     el('p', { class: 'lab-context' }, [
       el('span', { class: 'context-marker', 'aria-hidden': 'true', text: '◇' }),
       el('span', {}, [el('strong', { text: 'Real cryptography. Local, synthetic traffic.' }), ' A teaching exhibit, not production crypto.']),
@@ -277,17 +308,17 @@ function mount(): void {
     });
   }
   window.addEventListener('hashchange', () => {
-    const id = location.hash.slice(1);
-    if (PANELS.some((spec) => spec.id === id)) {
+    const id = tabFromAddress();
+    if (id) {
       activate(id);
-      experiment.scrollIntoView({ block: 'start' });
+      scrollToTab(id);
     } else if (!location.hash) {
       activate(PANELS[0].id);
     }
   });
-  const initial = PANELS.find((spec) => `#${spec.id}` === location.hash);
-  activate(initial?.id ?? PANELS[0].id);
-  if (initial) experiment.scrollIntoView({ block: 'start' });
+  const initial = tabFromAddress();
+  activate(initial ?? PANELS[0].id);
+  if (initial) scrollToTab(initial);
 }
 
 mount();
