@@ -341,3 +341,13 @@ dedicated worker with progress and cancellation, so the page stays responsive.
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **RC4 interoperability reference.** J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011. [doi:10.17487/RFC6229](https://doi.org/10.17487/RFC6229). The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

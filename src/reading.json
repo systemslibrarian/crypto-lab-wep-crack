@@ -1,0 +1,10 @@
+[
+  {
+    "doi": "10.17487/RFC6229",
+    "citation": "J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "RC4 interoperability reference",
+    "note": "The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC."
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "checkedUtc": "2026-12-21T14:41:01.262919+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC6229",
+      "crossrefDoi": "10.17487/rfc6229",
+      "title": "Test Vectors for the Stream Cipher RC4",
+      "crossrefTitle": [
+        "Test Vectors for the Stream Cipher RC4"
+      ],
+      "authors": [
+        "J. Strombergson",
+        "S. Josefsson"
+      ],
+      "year": 2011,
+      "publisher": "RFC Editor",
+      "venue": "RFC 6229",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc6229",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6229",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "citation": "J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011.",
+      "catalogSearchNote": "No matching row returned by bounded searches of the DOI and defining title across all catalog rows. Publisher metadata is verified; catalog identity remains unresolved."
+    }
+  ]
+}
