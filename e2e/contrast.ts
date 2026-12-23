@@ -111,7 +111,7 @@ export interface ContrastFailure {
  * SEES, and `aria-hidden` changes only what a reader HEARS, so painted text
  * inside an `aria-hidden` subtree still has to clear its ratio — yet axe skips
  * it and, by default, so does this walk. What this page hides is its
- * `.verdict-icon` glyphs (✓ ✗ ⚠ ○) and its `.tab-num` panel numbers, each
+ * `.verdict-icon` glyphs (✓ ✗ ⚠ ○) and its `.exhibit-strip-num` tab numbers, each
  * painted on the chip fill or tab surface it sits on — the verdicts this lab
  * exists to show — so `scan()` calls this a second time as
  * `auditContrast(page, '[aria-hidden="true"], [aria-hidden="true"] *', true)`.
@@ -632,8 +632,8 @@ export async function auditContrast(
      * assumed, and there are exactly three kinds. The `.verdict-icon` glyph
      * inside every verdict chip (the leading check, cross, warning or circle
      * from `ui/dom.ts`), which duplicates the words beside it but is painted in
-     * the chip's own ink on the chip's own fill. The `.tab-num` panel number on
-     * each tab button, painted in `--neutral-text` or `--accent-text` depending
+     * the chip's own ink on the chip's own fill. The `.exhibit-strip-num` number
+     * on each strip cell, painted in `--text-dim` or `--accent-text` depending
      * on selection. And the shared header's two SVG marks, which carry no
      * character data at all.
      *

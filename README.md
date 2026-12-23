@@ -384,12 +384,6 @@ dedicated worker with progress and cancellation, so the page stays responsive.
 - **[R9]** Mantin and Shamir, [A Practical Attack on Broadcast RC4](https://www.iacr.org/cryptodb/data/paper.php?pubkey=3134), FSE 2001, LNCS 2355, pp. 152–164, doi:10.1007/3-540-45473-X_13. Bibliographic record verified; no paper-specific recovery figures are quoted.
 - **[R10]** AlFardan, Bernstein, Paterson, Poettering and Schuldt, [On the Security of RC4 in TLS](https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan), USENIX Security 2013, pp. 305–320. Exhibit 6 runs their broadcast single-byte-bias attack (Algorithm 4) over a bias table measured offline; it does not attack a live TLS server.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -420,3 +414,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

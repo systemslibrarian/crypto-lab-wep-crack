@@ -23,22 +23,23 @@ import { mountWepCrackChallenge } from './student-challenge';
 
 interface PanelSpec {
   readonly id: string;
-  readonly num: string;
   readonly tab: string;
-  readonly lesson: string;
   readonly render: (host: HTMLElement) => void;
 }
 
 const PANELS: readonly PanelSpec[] = [
-  { id: 'rc4', num: '1', tab: 'RC4 itself', lesson: 'Inspect the cipher', render: renderPanel1 },
-  { id: 'wep', num: '2', tab: 'Wrap it in WEP', lesson: 'Build a protected body', render: renderPanel2 },
-  { id: 'collision', num: '3', tab: 'Keystream reuse', lesson: 'Find a repeated IV', render: renderPanel3 },
-  { id: 'forge', num: '4', tab: 'Forge a packet', lesson: 'Break authentication', render: renderPanel4 },
-  { id: 'ptw', num: '5', tab: 'Recover the key', lesson: 'Run a real PTW attack', render: renderPanel5 },
-  { id: 'broadcast', num: '6', tab: 'Broadcast bias', lesson: 'Recover repeated plaintext', render: renderPanel6 },
+  { id: 'rc4', tab: 'RC4 itself', render: renderPanel1 },
+  { id: 'wep', tab: 'Wrap it in WEP', render: renderPanel2 },
+  { id: 'collision', tab: 'Keystream reuse', render: renderPanel3 },
+  { id: 'forge', tab: 'Forge a packet', render: renderPanel4 },
+  { id: 'ptw', tab: 'Recover the key', render: renderPanel5 },
+  { id: 'broadcast', tab: 'Broadcast bias', render: renderPanel6 },
 ];
 
-/** The last tab. It is not an exhibit, so it has no number and is not counted as one. */
+/**
+ * The last tab. It is not an exhibit, so the position line does not count it as one; the exhibit
+ * strip numbers it after the six exhibits, as every lab's strip does.
+ */
 const CHALLENGE = 'challenge';
 /** Every tab, in order, with the name that is written on it. */
 const TABS: readonly { readonly id: string; readonly tab: string }[] = [...PANELS, { id: CHALLENGE, tab: 'Challenge' }];
@@ -58,10 +59,8 @@ function tabFromAddress(): string | undefined {
 function hero(): HTMLElement {
   return el('header', { class: 'cl-hero' }, [
     el('div', { class: 'cl-hero-main' }, [
-      el('p', { class: 'eyebrow', text: 'INTERACTIVE CRYPTOGRAPHY LAB' }),
       el('h1', { class: 'cl-hero-title' }, ['WEP ', el('span', { text: 'Crack' })]),
       el('p', { class: 'cl-hero-sub', text: 'RC4 · WEP integrity failures · PTW key recovery' }),
-      el('p', { class: 'hero-statement', text: 'A working cipher.\nA broken system.' }),
       el('p', {
         class: 'cl-hero-desc',
         text:
@@ -75,6 +74,14 @@ function hero(): HTMLElement {
       el('p', { class: 'hero-meta', text: 'Six hands-on exhibits · No setup · Runs locally in your browser' }),
     ]),
     el('aside', { class: 'cl-hero-why', 'aria-label': 'Why it matters' }, [
+      el('span', { class: 'cl-hero-why-label', text: 'WHY IT MATTERS' }),
+      el('p', {
+        class: 'cl-hero-why-text',
+        text:
+          'A cipher can match every test vector and still sit inside a broken protocol. ' +
+          'WEP’s failures live in the system around the cipher: its IVs, its checksum, ' +
+          'and its per-packet keys.',
+      }),
       el('div', { class: 'packet-heading' }, [
         el('span', { class: 'cl-hero-why-label', text: 'INSIDE A WEP PROTECTED BODY' }),
         el('span', { class: 'packet-tag', text: '24-bit IV' }),
@@ -95,14 +102,6 @@ function hero(): HTMLElement {
           el('span', { class: 'failure-effect', text: consequence }),
         ])),
       ]),
-      el('span', { class: 'cl-hero-why-label', text: 'WHY IT MATTERS' }),
-      el('p', {
-        class: 'cl-hero-why-text',
-        text:
-          'A cipher can match every test vector and still sit inside a broken protocol. ' +
-          'WEP’s failures live in the system around the cipher: its IVs, its checksum, ' +
-          'and its per-packet keys.',
-      }),
     ]),
   ]);
 }
@@ -169,22 +168,13 @@ function scopeNote(): HTMLElement {
   ]);
 }
 
-function footer(): HTMLElement {
-  return el('footer', { class: 'scripture-footer' }, [
-    el('p', {
-      text:
-        'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    }),
-  ]);
-}
-
 function mount(): void {
   const app = document.getElementById('app');
   if (!app) throw new Error('#app is missing');
   app.tabIndex = -1;
 
   const rendered = new Set<string>();
-  const tablist = el('div', { class: 'tablist', role: 'tablist', 'aria-label': 'Exhibits' });
+  const tablist = el('div', { class: 'tablist exhibit-strip', role: 'tablist', 'aria-label': 'Exhibits' });
   const panelNodes = new Map<string, HTMLElement>();
   const tabNodes = new Map<string, HTMLButtonElement>();
   const position = el('span', { class: 'exhibit-position', id: 'exhibit-position', role: 'status' });
@@ -230,21 +220,25 @@ function mount(): void {
     (id === CHALLENGE ? challenge : experiment).scrollIntoView({ block: 'start' });
   }
 
-  for (const spec of TABS) {
-    const exhibit = PANELS.find((panel) => panel.id === spec.id);
+  for (const [index, spec] of TABS.entries()) {
+    // The number is hidden from assistive technology, so each tab is named by its title alone.
     const tab = el('button', {
-      class: 'tab-btn',
+      class: 'tab-btn exhibit-strip-item',
       type: 'button',
       role: 'tab',
       id: `tab-${spec.id}`,
       'aria-controls': `panel-${spec.id}`,
       'aria-selected': 'false',
       tabindex: '-1',
-    }, exhibit ? [
-      el('span', { class: 'tab-num', 'aria-hidden': 'true', text: exhibit.num.padStart(2, '0') }),
-      el('span', { class: 'tab-copy' }, [el('span', { text: exhibit.tab }), el('small', { 'aria-hidden': 'true', text: exhibit.lesson })]),
-    ] : [spec.tab]) as HTMLButtonElement;
-    tab.addEventListener('click', () => navigate(spec.id));
+    }, [
+      el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(index + 1).padStart(2, '0') }),
+      spec.tab,
+    ]) as HTMLButtonElement;
+    // A click shows the panel and brings its top to just under the sticky top bar.
+    tab.addEventListener('click', () => {
+      navigate(spec.id);
+      panelNodes.get(spec.id)!.scrollIntoView({ block: 'start' });
+    });
     // Arrow-key navigation between tabs, which a tablist is expected to have.
     tab.addEventListener('keydown', (event) => {
       const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
@@ -299,7 +293,8 @@ function mount(): void {
     scopeNote(),
   ]);
 
-  app.append(main, footer());
+  // Further reading, Related demos and the scripture footer follow #app in index.html, in the same column.
+  app.append(main);
   for (const link of app.querySelectorAll<HTMLAnchorElement>('[data-exhibit]')) {
     link.addEventListener('click', (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

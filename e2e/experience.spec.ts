@@ -32,7 +32,7 @@ test('keyboard tabs and the walkthrough controls agree on the active exhibit', a
   await boot(page, 'dark');
   await page.getByRole('tab', { selected: true }).focus();
   await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('tab', { selected: true })).toHaveText('Challenge');
+  await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('Challenge');
   await expect(page.getByRole('tab', { selected: true })).toBeFocused();
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('tab', { selected: true })).toContainText('Broadcast bias');
@@ -49,7 +49,8 @@ test('keyboard tabs and the walkthrough controls agree on the active exhibit', a
 
 test('the Challenge is the last tab, and a program in it survives a change of tab', async ({ page }) => {
   await boot(page, 'dark');
-  await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+  // The strip numbers the Challenge 07 in an aria-hidden span, so the tab is named by its title alone.
+  await expect(page.getByRole('tab').last()).toHaveAccessibleName('Challenge');
   await page.getByRole('tab').last().click();
   await expect(page).toHaveURL(/#challenge$/);
   await expect(page.locator('#panel-challenge #challenge')).toBeVisible();
@@ -67,7 +68,7 @@ test('the Challenge is the last tab, and a program in it survives a change of ta
   await page.getByRole('button', { name: /Back to the beginning/ }).click();
   await expect(page).toHaveURL(/#rc4$/);
   await page.locator('.challenge-callout a').click();
-  await expect(page.getByRole('tab', { selected: true })).toHaveText('Challenge');
+  await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('Challenge');
   await expect(page.locator('#challenge h2')).toBeInViewport();
   await expect(page.locator('#student-code')).toHaveValue('# my own program');
 });
