@@ -45,7 +45,7 @@
     "doi": "10.1007/978-3-662-43933-3_9",
     "catalogId": "CL23272",
     "checkedUtc": "2026-12-23",
-    "note": "A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects."
+    "note": "A later key-recovery attack on WEP that needs only passively eavesdropped traffic, where PTW, the attack of Exhibit 5, is an active attack that gathers its ARP-request frames by re-injection."
   },
   {
     "label": "RC4 second-byte bias and broadcast attack",
