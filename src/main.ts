@@ -268,11 +268,11 @@ function mount(): void {
   panelNodes.get(CHALLENGE)!.append(challenge);
 
   experiment.append(
+    el('nav', { class: 'tabs', 'aria-label': 'Exhibits' }, [tablist]),
     el('div', { class: 'experiment-heading' }, [
       el('div', {}, [el('p', { class: 'eyebrow', text: 'THE EXPERIMENT' }), el('h2', { id: 'experiment-heading', text: 'Follow the failure.' })]),
       position,
     ]),
-    el('nav', { class: 'tabs', 'aria-label': 'Exhibits' }, [tablist]),
   );
   for (const { id } of TABS) experiment.append(panelNodes.get(id)!);
   experiment.append(el('nav', { class: 'exhibit-navigation', 'aria-label': 'Continue the walkthrough' }, [previous, next]));
@@ -285,11 +285,11 @@ function mount(): void {
     el('aside', { class: 'challenge-callout', 'aria-label': 'Student challenge' }, [
       el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' }),
     ]),
+    experiment,
     el('p', { class: 'lab-context' }, [
       el('span', { class: 'context-marker', 'aria-hidden': 'true', text: '◇' }),
       el('span', {}, [el('strong', { text: 'Real cryptography. Local, synthetic traffic.' }), ' A teaching exhibit, not production crypto.']),
     ]),
-    experiment,
     scopeNote(),
   ]);
 

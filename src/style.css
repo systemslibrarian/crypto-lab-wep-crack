@@ -164,10 +164,10 @@ body {
 .scope-note li { margin-bottom: 0.2rem; }
 
 /* ── The experiment and its exhibit strip ─────────────────────────────── */
-.lab-context { display: flex; gap: 0.7rem; align-items: baseline; padding-block: 1rem; border-block: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; }
+.lab-context { display: flex; gap: 0.7rem; align-items: baseline; margin-block: 1.5rem; padding-block: 1rem; border-block: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; }
 .lab-context strong { color: var(--text); font-weight: 600; }
 .context-marker { color: var(--accent-text); font-size: 1rem; }
-.experiment { margin-top: 2.25rem; scroll-margin-top: 90px; }
+.experiment { margin-top: 0; scroll-margin-top: 90px; }
 .experiment-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 #app .experiment-heading .eyebrow { margin-bottom: 0.4rem; }
 #app .experiment-heading h2 { font-size: 1.8rem; letter-spacing: -0.035em; margin: 0; }
