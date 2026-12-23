@@ -1,0 +1,7 @@
+[
+  { "id": "otp-vault", "title": "OTP Vault" },
+  { "id": "chacha20-stream", "title": "ChaCha20 Stream" },
+  { "id": "nonce-guard", "title": "Nonce Guard" },
+  { "id": "aes-modes", "title": "AES Modes" },
+  { "id": "padding-oracle", "title": "Padding Oracle" }
+]

@@ -6,5 +6,64 @@
     "checkedUtc": "2026-12-21",
     "label": "RC4 interoperability reference",
     "note": "The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC."
+  },
+  {
+    "label": "First analysis of WEP's failures",
+    "citation": "Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189.",
+    "doi": "10.1145/381677.381695",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "Finds serious flaws in WEP that come from misapplied cryptographic primitives and turns them into practical attacks, among them the message modification that Exhibit 4 and the Challenge carry out: flip bits of the ciphertext and repair the encrypted CRC-32 ICV without the key."
+  },
+  {
+    "label": "Key-schedule weaknesses of RC4 (FMS)",
+    "citation": "Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24.",
+    "doi": "10.1007/3-540-45537-X_1",
+    "catalogId": "CL22429",
+    "checkedUtc": "2026-12-23",
+    "note": "Weaknesses in RC4's key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement."
+  },
+  {
+    "label": "Klein's correlation for RC4 key bytes",
+    "citation": "Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286.",
+    "doi": "10.1007/s10623-008-9206-6",
+    "catalogId": "CL23712",
+    "checkedUtc": "2026-12-23",
+    "note": "Klein's attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5's vote tables count."
+  },
+  {
+    "label": "PTW key recovery (Exhibit 5)",
+    "citation": "Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202.",
+    "doi": "10.1007/978-3-540-77535-5_14",
+    "catalogId": "CL281",
+    "checkedUtc": "2026-12-23",
+    "note": "An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper."
+  },
+  {
+    "label": "Passive WEP key recovery",
+    "citation": "Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178.",
+    "doi": "10.1007/978-3-662-43933-3_9",
+    "catalogId": "CL23272",
+    "checkedUtc": "2026-12-23",
+    "note": "A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects."
+  },
+  {
+    "label": "RC4 second-byte bias and broadcast attack",
+    "citation": "Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164.",
+    "doi": "10.1007/3-540-45473-X_13",
+    "catalogId": "CL22427",
+    "checkedUtc": "2026-12-23",
+    "note": "The bias that makes RC4's second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits."
+  },
+  {
+    "label": "RC4 biases against TLS (Exhibit 6)",
+    "citation": "Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320.",
+    "doi": null,
+    "officialSource": "https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan",
+    "linkLabel": "USENIX Security 2013 paper page",
+    "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs; OpenAlex (W1662746580) lists no DOI for this paper and gives USENIX Security 2013, pp. 305–320.",
+    "catalogId": "CL1686",
+    "checkedUtc": "2026-12-23",
+    "note": "Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4's keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS."
   }
 ]

@@ -151,13 +151,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>RC4 interoperability reference.</strong> J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011. <a href="https://doi.org/10.17487/RFC6229" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6229</a>. The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC.</li>
+      <li><strong>First analysis of WEP&#39;s failures.</strong> Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189. <a href="https://doi.org/10.1145/381677.381695" target="_blank" rel="noopener noreferrer">doi:10.1145/381677.381695</a>. Finds serious flaws in WEP that come from misapplied cryptographic primitives and turns them into practical attacks, among them the message modification that Exhibit 4 and the Challenge carry out: flip bits of the ciphertext and repair the encrypted CRC-32 ICV without the key.</li>
+      <li><strong>Key-schedule weaknesses of RC4 (FMS).</strong> Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24. <a href="https://doi.org/10.1007/3-540-45537-X_1" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45537-X_1</a>. Weaknesses in RC4&#39;s key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement.</li>
+      <li><strong>Klein&#39;s correlation for RC4 key bytes.</strong> Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286. <a href="https://doi.org/10.1007/s10623-008-9206-6" target="_blank" rel="noopener noreferrer">doi:10.1007/s10623-008-9206-6</a>. Klein&#39;s attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5&#39;s vote tables count.</li>
+      <li><strong>PTW key recovery (Exhibit 5).</strong> Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202. <a href="https://doi.org/10.1007/978-3-540-77535-5_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-77535-5_14</a>. An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper.</li>
+      <li><strong>Passive WEP key recovery.</strong> Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. <a href="https://doi.org/10.1007/978-3-662-43933-3_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43933-3_9</a>. A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects.</li>
+      <li><strong>RC4 second-byte bias and broadcast attack.</strong> Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164. <a href="https://doi.org/10.1007/3-540-45473-X_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45473-X_13</a>. The bias that makes RC4&#39;s second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits.</li>
+      <li><strong>RC4 biases against TLS (Exhibit 6).</strong> Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320. <a href="https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan" target="_blank" rel="noopener noreferrer">USENIX Security 2013 paper page</a>. Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4&#39;s keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">Padding Oracle</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="/src/main.ts"></script>
   </body>

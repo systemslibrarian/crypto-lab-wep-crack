@@ -358,23 +358,6 @@ PTW run itself is typically 70–700 ms when it succeeds and is bounded by a
 200,000-candidate and 30-second budget when it does not. The attack runs in a
 dedicated worker with progress and cancellation, so the page stays responsive.
 
-## Related Demos
-
-- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) — the
-  two-time-pad reasoning behind panel 3, and crib assumptions, on a keystream
-  that is a deliberate stand-in rather than a real cipher.
-- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
-  — nonce reuse with a real modern stream cipher.
-- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) —
-  AES-GCM nonce misuse, including GHASH authentication-key recovery, which is
-  why keystream reuse is not only ever a plaintext problem.
-- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — the
-  authenticated-encryption lesson, and which AES modes do *not* provide
-  integrity.
-- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
-  — another concrete attack on a protocol's *use* of cryptography rather than on
-  its cipher.
-
 ## Primary Sources
 
 - **[R1]** Strombergson and Josefsson, [RFC 6229: Test Vectors for the Stream
@@ -411,8 +394,29 @@ dedicated worker with progress and cancellation, so the page stays responsive.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **RC4 interoperability reference.** J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011. [doi:10.17487/RFC6229](https://doi.org/10.17487/RFC6229). The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC.
+- **First analysis of WEP's failures.** Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189. [doi:10.1145/381677.381695](https://doi.org/10.1145/381677.381695). Finds serious flaws in WEP that come from misapplied cryptographic primitives and turns them into practical attacks, among them the message modification that Exhibit 4 and the Challenge carry out: flip bits of the ciphertext and repair the encrypted CRC-32 ICV without the key.
+- **Key-schedule weaknesses of RC4 (FMS).** Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24. [doi:10.1007/3-540-45537-X_1](https://doi.org/10.1007/3-540-45537-X_1). Weaknesses in RC4's key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement.
+- **Klein's correlation for RC4 key bytes.** Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286. [doi:10.1007/s10623-008-9206-6](https://doi.org/10.1007/s10623-008-9206-6). Klein's attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5's vote tables count.
+- **PTW key recovery (Exhibit 5).** Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202. [doi:10.1007/978-3-540-77535-5_14](https://doi.org/10.1007/978-3-540-77535-5_14). An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper.
+- **Passive WEP key recovery.** Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. [doi:10.1007/978-3-662-43933-3_9](https://doi.org/10.1007/978-3-662-43933-3_9). A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects.
+- **RC4 second-byte bias and broadcast attack.** Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164. [doi:10.1007/3-540-45473-X_13](https://doi.org/10.1007/3-540-45473-X_13). The bias that makes RC4's second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits.
+- **RC4 biases against TLS (Exhibit 6).** Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320. [USENIX Security 2013 paper page](https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan). Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4's keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+
+<!-- END GENERATED RELATED DEMOS -->

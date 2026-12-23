@@ -23,6 +23,118 @@
       "catalogRowAtCheck": null,
       "citation": "J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011.",
       "catalogSearchNote": "No matching row returned by bounded searches of the DOI and defining title across all catalog rows. Publisher metadata is verified; catalog identity remains unresolved."
+    },
+    {
+      "doi": "10.1145/381677.381695",
+      "title": "Intercepting mobile communications: the insecurity of 802.11",
+      "authors": [
+        "Nikita Borisov",
+        "Ian Goldberg",
+        "David A. Wagner"
+      ],
+      "year": 2001,
+      "publisher": "Association for Computing Machinery",
+      "venue": "MobiCom 2001",
+      "pages": "180-189",
+      "catalogId": null,
+      "catalogMatch": "Not in the Master Catalog: bounded searches by title and by first author found no row; the DOI, title, year and authors are checked against OpenAlex. The Challenge card already links this DOI.",
+      "abstractSource": "OpenAlex record for this DOI.",
+      "citation": "Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189.",
+      "checkedUtc": "2026-12-23T11:49:52+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/381677.381695"
+    },
+    {
+      "doi": "10.1007/3-540-45537-X_1",
+      "title": "Weaknesses in the Key Scheduling Algorithm of RC4",
+      "authors": [
+        "Scott R. Fluhrer",
+        "Itsik Mantin",
+        "Adi Shamir"
+      ],
+      "year": 2001,
+      "publisher": "Springer",
+      "venue": "Selected Areas in Cryptography – SAC 2001",
+      "pages": "1-24",
+      "catalogId": "CL22429",
+      "catalogMatch": "Exact catalog DOI, title, year and first author.",
+      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the lab's own description of FMS.",
+      "citation": "Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24.",
+      "checkedUtc": "2026-12-23T11:49:52+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45537-X_1"
+    },
+    {
+      "doi": "10.1007/s10623-008-9206-6",
+      "title": "Attacks on the RC4 stream cipher",
+      "authors": [
+        "Andreas Klein"
+      ],
+      "year": 2008,
+      "publisher": "Springer Nature",
+      "venue": "Designs, Codes and Cryptography 48(3)",
+      "pages": "269-286",
+      "catalogId": "CL23712",
+      "catalogMatch": "Exact catalog DOI, title and first author; catalog year 2006 is the year the work first appeared, the DOI is the 2008 journal article.",
+      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the PTW panel's own account of Klein's attack.",
+      "citation": "Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286.",
+      "checkedUtc": "2026-12-23T11:49:52+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-008-9206-6"
+    },
+    {
+      "doi": "10.1007/978-3-540-77535-5_14",
+      "title": "Breaking 104 Bit WEP in Less Than 60 Seconds",
+      "authors": [
+        "Erik Tews",
+        "Ralf-Philipp Weinmann",
+        "Andrei Pyshkin"
+      ],
+      "year": 2007,
+      "publisher": "Springer",
+      "venue": "Information Security Applications – WISA 2007",
+      "pages": "188-202",
+      "catalogId": "CL281",
+      "catalogMatch": "Catalog CL281 records the IACR ePrint 2007/120 version with the same title, year and first author and no DOI; the DOI is the published WISA 2007 chapter.",
+      "abstractSource": "OpenAlex W3029156040 (the ePrint 2007/120 record); the chapter record has no abstract.",
+      "citation": "Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202.",
+      "checkedUtc": "2026-12-23T11:49:52+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-77535-5_14"
+    },
+    {
+      "doi": "10.1007/978-3-662-43933-3_9",
+      "title": "Smashing WEP in a Passive Attack",
+      "authors": [
+        "Pouyan Sepehrdad",
+        "Petr Sušil",
+        "Serge Vaudenay",
+        "Martin Vuagnoux"
+      ],
+      "year": 2014,
+      "publisher": "Springer",
+      "venue": "Fast Software Encryption – FSE 2013",
+      "pages": "155-178",
+      "catalogId": "CL23272",
+      "catalogMatch": "Exact catalog DOI, title, year and first author.",
+      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the abstract of the authors' full version, Tornado Attack on RC4 with Applications to WEP & WPA (OpenAlex, EPFL Infoscience record), which describes passive-only attacks on WEP from eavesdropped packets.",
+      "citation": "Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178.",
+      "checkedUtc": "2026-12-23T11:49:52+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-43933-3_9"
+    },
+    {
+      "doi": "10.1007/3-540-45473-X_13",
+      "title": "A Practical Attack on Broadcast RC4",
+      "authors": [
+        "Itsik Mantin",
+        "Adi Shamir"
+      ],
+      "year": 2002,
+      "publisher": "Springer",
+      "venue": "Fast Software Encryption – FSE 2001",
+      "pages": "152-164",
+      "catalogId": "CL22427",
+      "catalogMatch": "Exact catalog DOI, title, year and first author.",
+      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the bias that Exhibit 1 measures.",
+      "citation": "Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164.",
+      "checkedUtc": "2026-12-23T11:49:52+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45473-X_13"
     }
   ]
 }
