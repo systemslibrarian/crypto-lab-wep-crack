@@ -250,7 +250,7 @@ unavailable final measurements.
 
 ## Build & Verify
 
-**253 tests pass** — 170 unit and known-answer tests under Vitest and 12 tests
+**260 tests pass** — 170 unit and known-answer tests under Vitest and 19 tests
 of the Python kit, plus 45 rendered-claim tests, 12 interaction regressions and
 11 Challenge tests under Playwright, plus the 3-test accessibility gate.
 `npm run test:claims` runs the browser claim, interaction and Challenge suites;
