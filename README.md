@@ -299,8 +299,9 @@ The evidence behind the numbers, all of it external to this repo:
   degrading `--control-border` to the decorative divider value made it fail
   naming `NEW 1.37:1 (needs 3:1) [control-boundary]` on every button, input and
   tab, with the build still succeeding.
-- **Mutation discipline: 10 of 10 killed** (`npm run mutations`). Each of the
-  brief's faults is a concrete patch with a named owning test, and a kill
+- **Mutation discipline: 17 of 17 killed** (`npm run mutations`). Ten faults come
+  from the original brief and seven cover the RC4 second-byte bias card. Each is a
+  concrete patch with a named owning test, and a kill
   requires all five of: the owning test passing unmutated in the same run, a
   non-empty source diff, a build that *succeeds* with the bundle hash moved,
   the named test failing, and a clean restore that goes green again. A patch
